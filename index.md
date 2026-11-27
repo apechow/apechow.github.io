@@ -23,20 +23,20 @@ When I'm not doing research, you can find me practicing taekwondo, composing mus
 {% comment %}
 <div class="gallery">
   <figure>
-    <a href="/research/"><img src="/assets/images/gallery-research.svg" alt="Research"></a>
-    <figcaption><a href="/research/">research</a></figcaption>
+    <a href="{{ '/research/' | relative_url }}"><img src="{{ '/assets/images/gallery-research.svg' | relative_url }}" alt="Research"></a>
+    <figcaption><a href="{{ '/research/' | relative_url }}">research</a></figcaption>
   </figure>
   <!-- <figure>
-    <a href="/taekwondo/"><img src="/assets/images/gallery-taekwondo.svg" alt="Taekwondo"></a>
-    <figcaption><a href="/taekwondo/">taekwondo</a></figcaption>
+    <a href="{{ '/taekwondo/' | relative_url }}"><img src="{{ '/assets/images/gallery-taekwondo.svg' | relative_url }}" alt="Taekwondo"></a>
+    <figcaption><a href="{{ '/taekwondo/' | relative_url }}">taekwondo</a></figcaption>
   </figure>
   <figure>
-    <a href="/music/"><img src="/assets/images/gallery-music.svg" alt="Music"></a>
-    <figcaption><a href="/music/">music</a></figcaption>
+    <a href="{{ '/music/' | relative_url }}"><img src="{{ '/assets/images/gallery-music.svg' | relative_url }}" alt="Music"></a>
+    <figcaption><a href="{{ '/music/' | relative_url }}">music</a></figcaption>
   </figure>
   <figure>
-    <a href="/farm/"><img src="/assets/images/gallery-farm.svg" alt="Farm"></a>
-    <figcaption><a href="/farm/">farm</a></figcaption>
+    <a href="{{ '/farm/' | relative_url }}"><img src="{{ '/assets/images/gallery-farm.svg' | relative_url }}" alt="Farm"></a>
+    <figcaption><a href="{{ '/farm/' | relative_url }}">farm</a></figcaption>
   </figure> -->
 </div>
 {% endcomment %}

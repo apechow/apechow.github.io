@@ -27,11 +27,11 @@ permalink: /music/
 
 <div class="gallery">
   <figure>
-    <img src="/assets/images/gallery-music.svg" alt="Music photo">
+    <img src="{{ '/assets/images/gallery-music.svg' | relative_url }}" alt="Music photo">
     <figcaption>[PLACEHOLDER: caption]</figcaption>
   </figure>
   <figure>
-    <img src="/assets/images/gallery-music.svg" alt="Music photo">
+    <img src="{{ '/assets/images/gallery-music.svg' | relative_url }}" alt="Music photo">
     <figcaption>[PLACEHOLDER: caption]</figcaption>
   </figure>
 </div>
