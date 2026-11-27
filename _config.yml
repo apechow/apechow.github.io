@@ -1,8 +1,7 @@
 title: Annabella Chow
 # tagline: "Engineer · Researcher · Taekwondo Athlete · Musician"
 url: "https://annabellachow.com"
-# Use an empty string when deploying at the root of a custom domain.
-baseurl: "/github.io"
+baseurl: ""
 email: annabella.chow@berkeley.edu
 
 # Social links shown under the nav. Delete a line to hide its icon.
