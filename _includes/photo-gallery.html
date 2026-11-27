@@ -1,0 +1,142 @@
+{% assign photos = include.photos %}
+{% assign limit = include.limit | default: 6 %}
+{% assign extra = photos.size | minus: limit %}
+
+<div class="collage collage-preview">
+  {% for photo in photos limit: limit %}
+  <figure>
+    <a href="{{ photo.src | relative_url }}" class="gallery-item{% if forloop.index == limit and extra > 0 %} collage-more{% endif %}" data-index="{{ forloop.index0 }}">
+      <img src="{{ photo.src | relative_url }}" alt="{{ photo.caption | escape }}" loading="lazy">
+      {% if forloop.index == limit and extra > 0 %}<span class="more-overlay">+{{ extra }}</span>{% endif %}
+    </a>
+  </figure>
+  {% endfor %}
+</div>
+
+<div class="album" hidden>
+  <div class="album-header">
+    <span class="album-title">{{ page.title }} · {{ photos.size }} photos</span>
+    <button type="button" class="album-close" aria-label="Close album">&times;</button>
+  </div>
+  <div class="collage album-grid">
+    {% for photo in photos %}
+    <figure>
+      <a href="{{ photo.src | relative_url }}" class="album-item" data-index="{{ forloop.index0 }}" data-caption="{{ photo.caption | escape }}">
+        <img src="{{ photo.src | relative_url }}" alt="{{ photo.caption | escape }}" loading="lazy">
+      </a>
+    </figure>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+(function () {
+  // --- Justified preview: pack the preview photos into exactly 2 rows (3 on phones) ---
+  var preview = document.querySelector(".collage-preview");
+  var figures = Array.prototype.slice.call(preview.querySelectorAll("figure"));
+
+  function layoutPreview() {
+    var W = preview.clientWidth;
+    if (!W) return;
+    var gap = 6;
+    var rows = W < 560 ? 3 : 2;
+    var ratios = figures.map(function (f) {
+      var im = f.querySelector("img");
+      return (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
+    });
+    // split into rows with an equal number of photos (e.g. 12 photos → 6 + 6)
+    var perRow = Math.ceil(figures.length / rows);
+    var rowSets = [];
+    for (var r = 0; r < figures.length; r += perRow) {
+      rowSets.push(figures.slice(r, r + perRow).map(function (_, k) { return r + k; }));
+    }
+
+    rowSets.forEach(function (idxs) {
+      var rsum = idxs.reduce(function (a, j) { return a + ratios[j]; }, 0);
+      var h = (W - gap * (idxs.length - 1) - 1) / rsum;
+      idxs.forEach(function (j) {
+        figures[j].style.height = h + "px";
+        figures[j].style.width = (ratios[j] * h) + "px";
+        figures[j].style.flexGrow = "0";
+      });
+    });
+  }
+
+  var relayout;
+  window.addEventListener("resize", function () {
+    clearTimeout(relayout);
+    relayout = setTimeout(layoutPreview, 100);
+  });
+  figures.forEach(function (f) {
+    var im = f.querySelector("img");
+    if (!im.complete) im.addEventListener("load", layoutPreview);
+  });
+  layoutPreview();
+
+  // --- Album + lightbox ---
+  var albumItems = Array.prototype.slice.call(document.querySelectorAll(".album-grid .album-item"));
+  var album = document.querySelector(".album");
+  var lightbox = document.querySelector(".lightbox");
+  var img = lightbox.querySelector("img");
+  var caption = lightbox.querySelector("figcaption");
+  var current = 0;
+
+  function lockScroll() {
+    document.body.style.overflow = (album.hidden && lightbox.hidden) ? "" : "hidden";
+  }
+
+  function show(i) {
+    current = (i + albumItems.length) % albumItems.length;
+    img.src = albumItems[current].getAttribute("href");
+    img.alt = albumItems[current].dataset.caption || "";
+    caption.textContent = albumItems[current].dataset.caption || "";
+    lightbox.hidden = false;
+    lockScroll();
+  }
+
+  function closeLightbox() { lightbox.hidden = true; lockScroll(); }
+  function openAlbum() { album.hidden = false; lockScroll(); }
+  function closeAlbum() { album.hidden = true; lockScroll(); }
+
+  document.querySelectorAll(".collage-preview .gallery-item").forEach(function (item) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (item.classList.contains("collage-more")) openAlbum();
+      else show(parseInt(item.dataset.index, 10));
+    });
+  });
+
+  albumItems.forEach(function (item) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
+      show(parseInt(item.dataset.index, 10));
+    });
+  });
+
+  document.querySelector(".album-close").addEventListener("click", closeAlbum);
+  lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.querySelector(".lightbox-prev").addEventListener("click", function () { show(current - 1); });
+  lightbox.querySelector(".lightbox-next").addEventListener("click", function () { show(current + 1); });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox.hidden) {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    } else if (!album.hidden && e.key === "Escape") {
+      closeAlbum();
+    }
+  });
+})();
+</script>

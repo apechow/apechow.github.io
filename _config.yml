@@ -1,0 +1,41 @@
+title: Annabella Chow
+# tagline: "Engineer · Researcher · Taekwondo Athlete · Musician"
+url: "https://annabellachow.com"
+email: annabella.chow@berkeley.edu
+
+# Social links shown under the nav. Delete a line to hide its icon.
+social:
+  github: "https://github.com/apechow"
+  linkedin: "https://www.linkedin.com/in/annabella-chow/"
+  scholar: "https://scholar.google.com/citations?user=t8aaWUcAAAAJ&hl=en"
+  instagram: "https://www.instagram.com/backtoedenranch/"
+
+# Pages in the top navigation, in order.
+nav_pages:
+  - title: Home
+    url: /
+  - title: Research
+    url: /research/
+  # - title: Taekwondo
+  #   url: /taekwondo/
+  # - title: Music
+  #   url: /music/
+  # - title: Farm
+  #   url: /farm/
+  # - title: Writing
+  #   url: /writing/
+
+# Blog posts live in _posts/ as YYYY-MM-DD-title.md
+permalink: /writing/:year/:title/
+defaults:
+  - scope:
+      type: posts
+    values:
+      layout: post
+
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - images/   # full-resolution originals; the site uses resized copies in assets/images/
